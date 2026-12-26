@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2C24">
+<meta name="format-detection" content="telephone=no">
+<title>NOLA Bachelor Party · Pick Your Dates (Aug–Sep 2027)</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--green:#1B2C24;--parch:#F6F1E7;--card:#FFFDF8;--brass:#A97B2E;--brass-ink:#7E5A1C;--soft:#4F5C54;--line:#E4DAC6;--ok:#1F6B48;--can:#9A6B16;--no:#A63A24;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--parch);color:var(--green);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.hero{background:var(--green);color:var(--parch);text-align:center;padding:calc(18px + env(safe-area-inset-top)) 18px 20px}
+.eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#D9B36C}
+h1{font:400 clamp(26px,7.5vw,40px)/1.12 var(--serif);margin:6px 0;color:#F1DDB0}
+.facts{font-size:13px;line-height:1.45;color:#D8D6C8}
+.intro{font:italic 14px/1.45 var(--serif);margin:8px auto 0;max-width:500px;color:#EFEAD8}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 4px 16px rgba(27,44,36,.06)}
+section{margin-top:18px}
+h2{font:400 21px/1.2 var(--serif)}
+.sub{font-size:13px;color:var(--soft);margin:2px 0 10px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+input[type=text],textarea{width:100%;min-height:48px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px}
+textarea{min-height:110px;line-height:1.45;resize:vertical}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.prog{font-size:13px;font-weight:700;color:var(--brass-ink)}
+.quick-btn{min-height:38px;padding:4px 12px;border-radius:99px;border:1px solid var(--brass);color:var(--brass-ink);font-size:12.5px;font-weight:600;background:#FAF3E2}
+.month-hd{font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brass-ink);margin:14px 0 8px;padding-left:2px}
+.month-hd:first-of-type{margin-top:4px}
+.rows{display:grid;gap:10px}
+.row{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px;transition:border-color .15s}
+.row.s-prefer{border-color:var(--ok);background:#F5FBF7}
+.row.s-can{border-color:var(--brass);background:#FDF9EE}
+.row.s-no{border-color:#D7A397;background:#FDF5F3}
+.row-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.wknd{font:700 16.5px/1.2 var(--serif)}
+.note-pill{font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;background:#F3ECDD;color:var(--brass-ink)}
+.note-pill.warn{background:#FCECE7;color:var(--no)}
+.note-pill.sweet{background:#E8F4ED;color:var(--ok)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.choices button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;padding:4px 6px;line-height:1.2}
+.choices button[data-v="prefer"][aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.choices button[data-v="can"][aria-pressed=true]{background:var(--can);border-color:var(--can);color:#fff}
+.choices button[data-v="no"][aria-pressed=true]{background:var(--no);border-color:var(--no);color:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pills button{flex:1 1 auto;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:99px;background:var(--card);font-size:13.5px;font-weight:600}
+.pills button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--parch)}
+.preview{font:14.5px/1.5 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere;background:#FAF5EA;border:1.5px solid var(--line);border-radius:12px;padding:12px;user-select:text;-webkit-user-select:text}
+.send{display:grid;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:99px;padding:8px 18px;font-weight:700;border:2px solid var(--green);text-align:center}
+.btn.primary{background:var(--green);color:var(--parch)}
+.btn.disabled{opacity:.48;pointer-events:none}
+#status{font-size:13px;font-weight:600;color:var(--ok);min-height:20px;margin-top:6px}
+.warn-msg{font-size:13px;font-weight:600;color:var(--no);margin-bottom:8px}
+footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--soft)}
+footer a,footer button{color:var(--brass-ink);text-decoration:underline;text-underline-offset:3px;font-size:12.5px}
+.tally-box{margin-top:16px}
+.rank-list{display:grid;gap:8px;margin:12px 0}
+.rank-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:13.5px}
+.rank-item.best{border-color:var(--ok);background:#EFF8F2}
+.rank-stats{display:flex;gap:8px;font-size:12px;font-weight:700;white-space:nowrap}
+.st-p{color:var(--ok)}.st-c{color:var(--can)}.st-n{color:var(--no)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff;font-weight:700;border-right:1px solid var(--line)}
+.cell-p{background:#E5F4EB;color:var(--ok);font-weight:700}
+.cell-c{background:#FBF2DB;color:var(--can);font-weight:700}
+.cell-n{background:#FBEAE6;color:var(--no);font-weight:700}
+@media(min-width:560px){.send{grid-auto-flow:column;grid-auto-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">New Orleans Bachelor Party</p>
+  <h1>When Can You Go?</h1>
+  <p class="facts">Aug – Sep 2027 · 3 Nights (Thu–Sun)</p>
+  <p class="intro">Rate every weekend below as <strong>Prefer</strong>, <strong>Can go</strong>, or <strong>Can't go</strong> — you can pick multiple Prefers &amp; Can gos.</p>
+</header>
+
+<main class="wrap">
+  <div id="voter-view">
+    <section class="card">
+      <label for="name">Your name</label>
+      <input id="name" type="text" maxlength="40" autocomplete="given-name" placeholder="First name (or First + Last initial)">
+    </section>
+
+    <section>
+      <div class="top-bar">
+        <div>
+          <h2>Rate each weekend</h2>
+          <p class="sub" style="margin:0">Tap one option per row (takes 15 seconds).</p>
+        </div>
+        <button type="button" class="quick-btn" id="fill-can">Mark unrated "Can go"</button>
+      </div>
+      <p class="prog" id="prog" role="status">0 of 8 weekends rated</p>
+
+      <p class="month-hd">August 2027</p>
+      <div class="rows" id="aug-rows"></div>
+
+      <p class="month-hd">September 2027</p>
+      <div class="rows" id="sep-rows"></div>
+    </section>
+
+    <section class="card">
+      <label>Arrival flexibility (optional)</label>
+      <div class="pills" role="group" aria-label="Arrival flexibility">
+        <button type="button" data-arr="Thu–Sun works" aria-pressed="false">Thu–Sun works</button>
+        <button type="button" data-arr="Fri–Sun only" aria-pressed="false">Fri–Sun only</button>
+      </div>
+      <label for="note" style="margin-top:12px">Anything else? (optional)</label>
+      <input id="note" type="text" maxlength="200" autocomplete="off" placeholder="e.g. flight constraints, hard conflicts">
+    </section>
+
+    <section class="card">
+      <h2>Send Joe your dates</h2>
+      <p class="sub">Updates automatically as you tap above.</p>
+      <p class="warn-msg" id="need-msg" hidden></p>
+      <div class="preview" id="preview"></div>
+      <div class="send">
+        <a class="btn primary" id="sms" href="sms:?&body=">Text Joe My Dates</a>
+        <button type="button" class="btn" id="copy">Copy Reply</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+  </div>
+
+  <section class="card tally-box" id="tally-view" hidden>
+    <div class="top-bar">
+      <div>
+        <h2>Organizer Tally Board</h2>
+        <p class="sub" style="margin:0">Paste replies from the group chat (one or many at once) to rank the best weekend.</p>
+      </div>
+      <button type="button" class="quick-btn" id="back-voter">← Back to Poll</button>
+    </div>
+    <label for="tally-in">Paste replies here</label>
+    <textarea id="tally-in" placeholder="Paste guys' replies straight from iMessage/WhatsApp here..."></textarea>
+    <div class="send" style="margin-top:8px">
+      <button type="button" class="btn primary" id="parse-btn">Update Tally</button>
+      <button type="button" class="btn" id="clear-tally">Clear</button>
+    </div>
+    <div id="tally-out"></div>
+  </section>
+
+  <footer>
+    <a href="./index.html">← View NOLA Trip Selector</a>
+    <button type="button" id="open-tally">Organizer Tally Board</button>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var WEEKENDS = [
+    { id: 'aug5',  month: 'aug', label: 'Aug 5–8',   full: 'Thu Aug 5 – Sun Aug 8',   tag: '', cls: '' },
+    { id: 'aug12', month: 'aug', label: 'Aug 12–15', full: 'Thu Aug 12 – Sun Aug 15', tag: '', cls: '' },
+    { id: 'aug19', month: 'aug', label: 'Aug 19–22', full: 'Thu Aug 19 – Sun Aug 22', tag: '', cls: '' },
+    { id: 'aug26', month: 'aug', label: 'Aug 26–29', full: 'Thu Aug 26 – Sun Aug 29', tag: '', cls: '' },
+    { id: 'sep2',  month: 'sep', label: 'Sep 2–5',   full: 'Thu Sep 2 – Sun Sep 5',   tag: 'Labor Day · Higher prices', cls: 'warn' },
+    { id: 'sep9',  month: 'sep', label: 'Sep 9–12',  full: 'Thu Sep 9 – Sun Sep 12',  tag: 'NFL Week 1', cls: '' },
+    { id: 'sep16', month: 'sep', label: 'Sep 16–19', full: 'Thu Sep 16 – Sun Sep 19', tag: 'Mid-Sept sweet spot', cls: 'sweet' },
+    { id: 'sep23', month: 'sep', label: 'Sep 23–26', full: 'Thu Sep 23 – Sun Sep 26', tag: 'Late Sept', cls: '' }
+  ];
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var state = {}, arrival = null;
+
+  function makeRow(w) {
+    var div = document.createElement('div');
+    div.className = 'row';
+    div.dataset.id = w.id;
+    div.innerHTML =
+      '<div class="row-head"><span class="wknd">' + w.full + '</span>' +
+      (w.tag ? '<span class="note-pill ' + w.cls + '">' + w.tag + '</span>' : '') + '</div>' +
+      '<div class="choices" role="group" aria-label="' + w.full + '">' +
+      '<button type="button" data-v="prefer" aria-pressed="false">★ Prefer</button>' +
+      '<button type="button" data-v="can" aria-pressed="false">✓ Can go</button>' +
+      '<button type="button" data-v="no" aria-pressed="false">✕ Can\'t go</button>' +
+      '</div>';
+    $$('button', div).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.dataset.v;
+        state[w.id] = state[w.id] === v ? null : v;
+        render();
+      });
+    });
+    return div;
+  }
+
+  WEEKENDS.forEach(function (w) {
+    $(w.month === 'aug' ? '#aug-rows' : '#sep-rows').appendChild(makeRow(w));
+  });
+
+  function buildMessage() {
+    var nm = $('#name').value.trim() || '(Your Name)';
+    var pref = [], can = [], no = [];
+    WEEKENDS.forEach(function (w) {
+      if (state[w.id] === 'prefer') pref.push(w.label);
+      else if (state[w.id] === 'can') can.push(w.label);
+      else if (state[w.id] === 'no') no.push(w.label);
+    });
+    var lines = ['NOLA Dates — ' + nm];
+    if (pref.length) lines.push('Prefer: ' + pref.join(', '));
+    if (can.length) lines.push('Can go: ' + can.join(', '));
+    if (no.length) lines.push("Can't go: " + no.join(', '));
+    if (!pref.length && !can.length && !no.length) lines.push('(Tap your availability above)');
+    if (arrival) lines.push('Arrival: ' + arrival);
+    var nt = $('#note').value.trim();
+    if (nt) lines.push('Note: ' + nt);
+    return lines.join('\n');
+  }
+
+  function render() {
+    var rated = 0;
+    WEEKENDS.forEach(function (w) {
+      var row = $('.row[data-id="' + w.id + '"]'), v = state[w.id];
+      if (v) rated++;
+      row.className = 'row' + (v ? ' s-' + v : '');
+      $$('button', row).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); });
+    });
+    $$('[data-arr]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.arr === arrival)); });
+    $('#prog').textContent = rated + ' of ' + WEEKENDS.length + ' weekends rated';
+    var msg = buildMessage();
+    $('#preview').textContent = msg;
+    $('#sms').href = 'sms:?&body=' + encodeURIComponent(msg);
+    var missing = [];
+    if (!$('#name').value.trim()) missing.push('add your name');
+    if (rated < WEEKENDS.length) missing.push('rate the remaining ' + (WEEKENDS.length - rated) + ' weekend' + (WEEKENDS.length - rated === 1 ? '' : 's'));
+    var need = $('#need-msg');
+    if (missing.length) { need.hidden = false; need.textContent = 'Tip: ' + missing.join(' and ') + ' before sending.'; }
+    else { need.hidden = true; }
+    $('#status').textContent = '';
+  }
+
+  $('#fill-can').addEventListener('click', function () {
+    WEEKENDS.forEach(function (w) { if (!state[w.id]) state[w.id] = 'can'; });
+    render();
+  });
+  $$('[data-arr]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      arrival = arrival === b.dataset.arr ? null : b.dataset.arr;
+      render();
+    });
+  });
+  $('#name').addEventListener('input', render);
+  $('#note').addEventListener('input', render);
+
+  function copied() { $('#status').textContent = 'Copied — paste straight into Joe\'s chat.'; }
+  $('#copy').addEventListener('click', function () {
+    var text = buildMessage();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(copied, function () { fallback(text); });
+    } else fallback(text);
+  });
+  function fallback(text) {
+    var t = document.createElement('textarea');
+    t.value = text; t.readOnly = true; t.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+    try { if (document.execCommand('copy')) copied(); } catch (e) {}
+    t.remove();
+  }
+
+  /* Organizer Tally Board */
+  function setMode(isTally) {
+    $('#voter-view').hidden = isTally;
+    $('#tally-view').hidden = !isTally;
+    if (isTally) parseTally();
+  }
+  $('#open-tally').addEventListener('click', function () { setMode(true); history.replaceState(null, '', '#tally'); });
+  $('#back-voter').addEventListener('click', function () { setMode(false); history.replaceState(null, '', location.pathname); });
+
+  function parseReplies(raw) {
+    var blocks = raw.split(/(?=NOLA Dates\s*[—\-:])/i).map(function (s) { return s.trim(); }).filter(Boolean);
+    var people = [];
+    blocks.forEach(function (blk) {
+      var m = blk.match(/^NOLA Dates\s*[—\-:]\s*(.+)/i);
+      if (!m) return;
+      var person = { name: m[1].trim(), votes: {} };
+      var lines = blk.split(/\r?\n/);
+      lines.forEach(function (ln) {
+        var bucket = null;
+        if (/^Prefer\s*:/i.test(ln)) bucket = 'prefer';
+        else if (/^Can go\s*:/i.test(ln)) bucket = 'can';
+        else if (/^Can'?t go\s*:/i.test(ln)) bucket = 'no';
+        if (!bucket) return;
+        WEEKENDS.forEach(function (w) {
+          var rx = new RegExp(w.label.replace(/[–\-]/g, '[–\\-]'), 'i');
+          if (rx.test(ln)) person.votes[w.id] = bucket;
+        });
+      });
+      people.push(person);
+    });
+    return people;
+  }
+
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  function parseTally() {
+    var raw = $('#tally-in').value;
+    try { localStorage.setItem('nola_dates_tally_v1', raw); } catch (e) {}
+    var people = parseReplies(raw);
+    var out = $('#tally-out');
+    if (!people.length) {
+      out.innerHTML = '<p class="sub" style="margin-top:12px">No replies parsed yet. Paste messages starting with <strong>NOLA Dates — Name</strong>.</p>';
+      return;
+    }
+    var stats = WEEKENDS.map(function (w) {
+      var p = 0, c = 0, n = 0;
+      people.forEach(function (u) {
+        if (u.votes[w.id] === 'prefer') p++;
+        else if (u.votes[w.id] === 'can') c++;
+        else if (u.votes[w.id] === 'no') n++;
+      });
+      return { w: w, p: p, c: c, n: n, avail: p + c, score: p * 2 + c };
+    });
+    var ranked = stats.slice().sort(function (a, b) {
+      return (a.n - b.n) || (b.score - a.score) || (b.avail - a.avail);
+    });
+    var html = '<p class="month-hd" style="margin-top:14px">Ranked Best Weekends (' + people.length + ' ' + (people.length === 1 ? 'person' : 'people') + ')</p><div class="rank-list">';
+    ranked.forEach(function (r, i) {
+      html += '<div class="rank-item' + (i === 0 ? ' best' : '') + '"><span><strong>' + (i === 0 ? '🏆 ' : (i + 1) + '. ') + esc(r.w.label) + '</strong></span>' +
+        '<span class="rank-stats"><span class="st-p">★ ' + r.p + '</span><span class="st-c">✓ ' + r.c + '</span><span class="st-n">✕ ' + r.n + '</span></span></div>';
+    });
+    html += '</div><div class="tbl-wrap"><table><thead><tr><th>Name</th>' +
+      WEEKENDS.map(function (w) { return '<th>' + esc(w.label) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    people.forEach(function (u) {
+      html += '<tr><td>' + esc(u.name) + '</td>' + WEEKENDS.map(function (w) {
+        var v = u.votes[w.id];
+        if (v === 'prefer') return '<td class="cell-p">★</td>';
+        if (v === 'can') return '<td class="cell-c">✓</td>';
+        if (v === 'no') return '<td class="cell-n">✕</td>';
+        return '<td>—</td>';
+      }).join('') + '</tr>';
+    });
+    html += '</tbody></table></div>';
+    out.innerHTML = html;
+  }
+
+  $('#parse-btn').addEventListener('click', parseTally);
+  $('#clear-tally').addEventListener('click', function () { $('#tally-in').value = ''; parseTally(); });
+  try {
+    var saved = localStorage.getItem('nola_dates_tally_v1');
+    if (saved) $('#tally-in').value = saved;
+  } catch (e) {}
+
+  render();
+  if (location.hash === '#tally' || location.search.indexOf('tally') > -1) setMode(true);
+}());
+</script>
+</body>
+</html>
